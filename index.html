@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ceku">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ceku</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123b38'/%3E%3Cpath d='M14 50V20l10 8h16l10-8v30z' fill='%23ff8a65'/%3E%3Ccircle cx='25' cy='38' r='3' fill='%23123b38'/%3E%3Ccircle cx='39' cy='38' r='3' fill='%23123b38'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#123b38;--bg2:#184a46;--card:#1d5550;--ink:#f4efe6;--soft:#b9d1cc;--acc:#ff8a65;--acc2:#ffd166;--ok:#7be0a6;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:620px;margin:0 auto;padding:0 14px}
+h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--soft)}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--bg2);border:0;border-radius:14px;min-height:48px;padding:8px 10px;cursor:pointer;transition:transform .08s,background .15s}
+button:active{transform:scale(.96);background:#21625c}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.p{background:var(--acc);color:#2b1408}
+.p:active{background:#ff9f80}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid #2b6b65;border-radius:14px;padding:12px;width:100%}
+textarea{resize:none;height:84px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:12px 0}
+.g{display:grid;gap:8px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ic{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}
+.ic svg{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:14px;padding:18px 0 6px}
+.face{width:72px;height:72px;flex:none}
+header h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
+.st{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--soft);margin-top:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:5px;vertical-align:1px}
+.dot.on{background:var(--ok)}
+.bat{display:inline-flex;align-items:center;gap:4px}
+.bat i{display:inline-block;width:22px;height:11px;border:2px solid var(--soft);border-radius:3px;position:relative}
+.bat i::after{content:"";position:absolute;right:-5px;top:2px;width:3px;height:4px;background:var(--soft);border-radius:0 2px 2px 0}
+.bat b{display:block;height:100%;background:var(--ok);border-radius:1px}
+#uyari{display:none;background:#5a2a2a;color:#ffd9d9;border-radius:16px;padding:12px 14px;margin:8px 0;font-size:14px}
+</style>
+<main>
+<header>
+  <svg class="face" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58V14l13 11h22l13-11v44z" fill="var(--acc)"/><path d="M8 58V14l13 11h22l13-11v44z" fill="none" stroke="#2b1408" stroke-width="2.5" stroke-linejoin="round"/><circle cx="23" cy="38" r="4.5" fill="#2b1408"/><circle cx="41" cy="38" r="4.5" fill="#2b1408"/><circle cx="24.5" cy="36.5" r="1.4" fill="#fff"/><circle cx="42.5" cy="36.5" r="1.4" fill="#fff"/><path d="M29 46q3 3 6 0" fill="none" stroke="#2b1408" stroke-width="2.5" stroke-linecap="round"/><path d="M4 42h10M4 47h10M50 42h10M50 47h10" stroke="#2b1408" stroke-width="2" stroke-linecap="round"/></svg>
+  <div>
+    <h1>Ceku</h1>
+    <div class="st">
+      <span><span id="dot" class="dot"></span><span id="durumYazi">Bağlanıyor…</span></span>
+      <span class="bat" id="pilKutu" hidden><i><b id="pilBar"></b></i><span id="pilYazi"></span></span>
+      <span id="surum"></span>
+    </div>
+  </div>
+</header>
+<div id="uyari"></div>
+</main>
+
+<style>
+.not textarea{margin-bottom:8px}
+.say{font-size:13px;color:var(--soft);text-align:right;margin:-4px 2px 8px}
+</style>
+<main>
+<section class="card not">
+  <h2>Not gönder</h2>
+  <textarea id="notMetin" maxlength="72" placeholder="Ekranda görünecek notun…"></textarea>
+  <div class="say"><span id="notSay">0</span>/72</div>
+  <div class="g g2">
+    <button class="p" id="notGonder">Ekrana gönder</button>
+    <button id="kaydirGonder">Matriste kaydır</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Ceku</h2>
+  <div class="g g2" id="cekuTus"></div>
+</section>
+</main>
+
+<style>
+.muz .g5 button{padding:6px 0}
+.muz svg{width:24px;height:24px;fill:currentColor}
+.ses{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
+.ses span{font-weight:800;width:2.2em;text-align:right}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--acc);height:44px}
+.liste{display:grid;gap:6px;margin-top:10px}
+.liste button{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;font-weight:600;min-height:44px;padding:8px 12px}
+.liste b{color:var(--acc2);width:1.8em;flex:none}
+details summary{cursor:pointer;font-weight:700;color:var(--soft);min-height:44px;display:flex;align-items:center}
+</style>
+<main>
+<section class="card muz">
+  <h2>Müzik</h2>
+  <div class="g g5">
+    <button aria-label="Önceki" data-c="/onceki"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button aria-label="Duraklat" data-c="/duraklat"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button class="p" aria-label="Çal" data-c="/cal"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <button aria-label="Durdur" data-c="/durdur"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button aria-label="Sonraki" data-c="/sonraki"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+  <div class="ses">
+    <button aria-label="Sessiz" data-c="/sessiz" style="min-width:48px"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8l5 8M21 8l-5 8" stroke="currentColor" stroke-width="2" fill="currentColor"/></svg></button>
+    <input type="range" id="ses" min="0" max="30" value="18" aria-label="Ses seviyesi">
+    <span id="sesYazi">18</span>
+  </div>
+  <details>
+    <summary>Şarkı listesi</summary>
+    <div class="liste" id="liste"></div>
+  </details>
+</section>
+</main>
+
+<style>
+.parl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.parl button.sec{background:var(--acc2);color:#2b1408}
+.lbl{font-size:14px;color:var(--soft);margin:12px 0 0}
+</style>
+<main>
+<section class="card">
+  <h2>Ekranlar</h2>
+  <div class="g g3" id="ekranTus"></div>
+  <p class="lbl">Galeri</p>
+  <div class="g g5" id="galeriTus" style="margin-top:8px"></div>
+</section>
+
+<section class="card">
+  <h2>Kronometre</h2>
+  <div class="g g3">
+    <button class="p" data-c="/kronobaslat">Başlat / Durdur</button>
+    <button data-onay="Oturum süresi sıfırlansın mı?" data-c="/kronosifirla">Sıfırla</button>
+    <button data-onay="Günlük toplam ve oturum sıfırlansın mı?" data-c="/raporsifirla">Günü sıfırla</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>LED matris</h2>
+  <div class="g g3">
+    <button data-c="/matris">Aç / Kapat</button>
+    <button data-c="/kare">Kare</button>
+    <button data-c="/carpi">Çarpı</button>
+  </div>
+  <p class="lbl">Parlaklık</p>
+  <div class="parl" id="parl"></div>
+</section>
+
+<section class="card">
+  <h2>Saat</h2>
+  <div class="g">
+    <button data-zaman="1">Telefonun saatini saate gönder</button>
+  </div>
+</section>
+</main>
+
+<style>
+.ayar summary{color:var(--soft)}
+.ayar label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.ayar p{font-size:14px;color:var(--soft);margin:8px 0}
+.alt{display:flex;gap:8px;margin-top:12px}
+.alt button{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,200%);visibility:hidden;background:var(--ink);color:#16302d;font-weight:700;padding:12px 18px;border-radius:16px;max-width:calc(100% - 28px);box-shadow:0 8px 24px #0006;transition:transform .25s;z-index:5}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px;max-width:340px;width:calc(100% - 40px)}
+dialog::backdrop{background:#0009}
+dialog p{margin:0 0 16px;font-weight:700}
+</style>
+<main>
+<section class="card ayar">
+  <details id="ayarlar">
+    <summary>Ayarlar</summary>
+    <p>Saatin Wemos kodundaki UYGULAMA_KIMLIK ve UYGULAMA_ANAHTAR değerlerini gir. Bu cihazda saklanır, başka yere gönderilmez.</p>
+    <label for="kimlik">Kimlik</label>
+    <input id="kimlik" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="anahtar">Anahtar</label>
+    <input id="anahtar" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="alt">
+      <button class="p" id="kaydet">Kaydet ve bağlan</button>
+      <button id="linkKopyala">Kurulum linkini kopyala</button>
+    </div>
+    <p id="linkNot"></p>
+    <p id="appSurum"></p>
+  </details>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="onay"><p id="onayYazi"></p><div class="alt"><button id="onayHayir">Vazgeç</button><button class="p" id="onayEvet">Evet</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const SURUM = '1.6';
+const BROKER = 'wss://broker.hivemq.com:8884/mqtt';
+const SARKILAR = ['Fikrimin İnce Gülü','Beni Hatırla','Ta Uzak Yollardan','Bir İlkbahar Sabahı','Kavak Yelleri','Hele Bi Gel','Seni Gördüm Rüyamda','Her Neyse','Belki','Nasır'];
+const CEKU = [['Normal','/ceku'],['Mutlu','/kalp'],['Uyut','/uyut'],['Sürpriz not','/surpriz']];
+const EKRAN = [['Saat','/saat'],['Kronometre','/krono'],['Rapor','/rapor'],['Kahve','/kahve'],['Galeri','/galeri'],['Oyun','/oyun']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const oku = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+$('cekuTus').innerHTML = CEKU.map(([a, c]) => `<button data-c="${c}">${a}</button>`).join('');
+$('ekranTus').innerHTML = EKRAN.map(([a, c]) => `<button data-c="${c}">${a}</button>`).join('');
+$('galeriTus').innerHTML = [1,2,3,4,5].map(n => `<button data-c="/galeri ${n}">${n}</button>`).join('');
+$('liste').innerHTML = SARKILAR.map((s, i) => `<button data-c="/cal ${i + 1}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s)}</button>`).join('');
+$('parl').innerHTML = [1,2,3,4,5].map(n => `<button data-p="${n}">${n}</button>`).join('');
+
+// Kurulum linki: ...#k=KIMLIK&a=ANAHTAR (sunucuya gitmez, okununca adresten silinir)
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('k') && h.get('a')) {
+  yaz('ceku_k', h.get('k')); yaz('ceku_a', h.get('a'));
+  history.replaceState(null, '', location.pathname + location.search);
+}
+let kimlik = oku('ceku_k'), anahtar = oku('ceku_a');
+$('kimlik').value = kimlik; $('anahtar').value = anahtar;
+
+let toastT;
+function toast(m) {
+  const t = $('toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600);
+}
+function uyari(m) { const u = $('uyari'); u.textContent = m || ''; u.style.display = m ? 'block' : 'none'; }
+
+let istemci = null, sonDurum = null, bagli = false;
+function durumGoster() {
+  const d = sonDurum, simdi = Date.now() / 1000;
+  const cevrim = bagli && d && d.cevrim === 1 && (!d.t || d.t < 1.7e9 || simdi - d.t < 120);
+  $('dot').classList.toggle('on', !!cevrim);
+  $('durumYazi').textContent = !bagli ? 'Bağlanıyor…' : (cevrim ? 'Saat çevrimiçi' : 'Saat çevrimdışı');
+  if (d && d.pil >= 0 && d.pil <= 100) {
+    $('pilKutu').hidden = false;
+    $('pilBar').style.width = d.pil + '%';
+    $('pilBar').style.background = d.pil <= 15 ? 'var(--bad)' : 'var(--ok)';
+    $('pilYazi').textContent = '%' + d.pil;
+  } else $('pilKutu').hidden = true;
+  $('surum').textContent = d && d.v ? 'v' + d.v : '';
+  if (d && d.v && d.v !== SURUM) uyari('Saat yazılımı v' + d.v + ', uygulama v' + SURUM + '. İkisini aynı sürüme güncelle.');
+}
+setInterval(durumGoster, 10000);
+
+function baglan() {
+  if (istemci) { istemci.end(true); istemci = null; }
+  bagli = false; sonDurum = null; durumGoster();
+  if (!kimlik || !anahtar) { uyari('Başlamak için Ayarlar bölümüne kimlik ve anahtarı gir.'); $('ayarlar').open = true; return; }
+  if (!window.mqtt) { uyari('Bağlantı kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.'); return; }
+  uyari('');
+  istemci = mqtt.connect(BROKER, { clientId: 'cekuapp-' + Math.random().toString(16).slice(2, 10), reconnectPeriod: 3000, connectTimeout: 8000, clean: true });
+  istemci.on('connect', () => {
+    bagli = true;
+    istemci.subscribe([`ceku/${kimlik}/d`, `ceku/${kimlik}/y`]);
+    durumGoster();
+  });
+  istemci.on('close', () => { bagli = false; durumGoster(); });
+  istemci.on('message', (t, m) => {
+    const s = new TextDecoder().decode(m);
+    if (t.endsWith('/d')) { try { sonDurum = JSON.parse(s); } catch (e) {} durumGoster(); }
+    else toast(s);
+  });
+}
+
+async function imzala(mesaj) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(anahtar), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(mesaj));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+let sonTs = 0;
+async function gonder(c) {
+  if (!istemci || !bagli) { toast('Bağlantı yok, tekrar dene.'); return; }
+  let ts = Date.now(); if (ts <= sonTs) ts = sonTs + 1; sonTs = ts;
+  const tss = String(ts);
+  const hx = await imzala(tss + '|' + c);
+  istemci.publish(`ceku/${kimlik}/k`, JSON.stringify({ ts: tss, c, h: hx }));
+  if (navigator.vibrate) navigator.vibrate(15);
+}
+
+let onayCb = null;
+function onayla(m, cb) {
+  $('onayYazi').textContent = m; onayCb = cb;
+  if ($('onay').showModal) $('onay').showModal(); else cb();
+}
+$('onayEvet').onclick = () => { $('onay').close(); if (onayCb) onayCb(); };
+$('onayHayir').onclick = () => $('onay').close();
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c) {
+    if (b.dataset.onay) onayla(b.dataset.onay, () => gonder(b.dataset.c));
+    else gonder(b.dataset.c);
+  } else if (b.dataset.p) {
+    document.querySelectorAll('#parl button').forEach(x => x.classList.toggle('sec', x === b));
+    yaz('ceku_p', b.dataset.p);
+    gonder('/parlaklik ' + b.dataset.p);
+  } else if (b.dataset.zaman) {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    gonder(`/zaman ${p(d.getDate())} ${p(d.getMonth() + 1)} ${p(d.getFullYear() % 100)} ${p(d.getHours())} ${p(d.getMinutes())} ${p(d.getSeconds())}`);
+  }
+});
+const kp = oku('ceku_p'); if (kp) document.querySelector(`#parl button[data-p="${kp}"]`)?.classList.add('sec');
+
+$('notMetin').addEventListener('input', () => {
+  $('notSay').textContent = new TextEncoder().encode($('notMetin').value).length;
+});
+function notAl() {
+  let v = $('notMetin').value.trim().replace(/\s+/g, ' ');
+  while (new TextEncoder().encode(v).length > 72) v = v.slice(0, -1);
+  return v;
+}
+$('notGonder').onclick = () => { const v = notAl(); if (!v) return toast('Önce bir not yaz.'); gonder('/not ' + v); };
+$('kaydirGonder').onclick = () => { const v = notAl(); if (!v) return toast('Önce bir yazı yaz.'); gonder('/kaydir ' + v); };
+
+const ses = $('ses');
+ses.value = oku('ceku_s') || 18; $('sesYazi').textContent = ses.value;
+ses.addEventListener('input', () => { $('sesYazi').textContent = ses.value; });
+ses.addEventListener('change', () => { yaz('ceku_s', ses.value); gonder('/ses ' + ses.value); });
+
+$('kaydet').onclick = () => {
+  kimlik = $('kimlik').value.trim(); anahtar = $('anahtar').value.trim();
+  yaz('ceku_k', kimlik); yaz('ceku_a', anahtar);
+  $('ayarlar').open = false; baglan();
+};
+$('linkKopyala').onclick = async () => {
+  const k = $('kimlik').value.trim(), a = $('anahtar').value.trim();
+  if (!k || !a) return toast('Önce kimlik ve anahtarı gir.');
+  const link = location.origin + location.pathname + '#k=' + encodeURIComponent(k) + '&a=' + encodeURIComponent(a);
+  try { await navigator.clipboard.writeText(link); toast('Kurulum linki kopyalandı.'); }
+  catch (e) { $('linkNot').textContent = link; }
+};
+
+$('appSurum').textContent = 'Ceku uygulaması v' + SURUM;
+baglan();
+}
+</script>
+</body>
+</html>
